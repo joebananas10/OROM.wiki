@@ -209,9 +209,12 @@ Valid parameter types need to be established. For the parameters object, the cur
 * Calendar
 * Checkbox
 * List
+
 For the content object, the current list of valid types are,
+
 * Default
 * Banded
+
 Other types can be defined during this review process as seen fit.
 
 
