@@ -120,15 +120,16 @@ An example report object might look like this.
 
 
 The model contains four text properties for the title, description, creator, and date created of the report and four primary objects. The four objects are, 
-•	Header
-•	Parameters
-•	Content
-•	Footer
+* Header
+* Parameters
+* Content
+* Footer
 Within each primary object there can be multiple properties. 
 
 
 ### a. Header and Footer
 Header and Footer objects are similar and contain a Main, Sub, and Formatting property. The Formatting property is an object that contains properties for supporting the Font, Size, and Weight. 
+
 
     {
        "title": "Sample Report",
@@ -156,11 +157,13 @@ Header and Footer objects are similar and contain a Main, Sub, and Formatting pr
 
 ### b. Parameters
 The Parameters object is an array of user filtering parameters. These are the parameters displayed to the user for them to select how the report is to be filtered. The filters can be as few or as many as necessary to satisfy the needs of the specific report. There are five elements in the array, 
-•	Prompt
-•	Value
-•	Type
-•	ContentVar
-•	Expression
+* Prompt
+* Value
+* Type
+* ContentVar
+* Expression
+
+example parameters section
 
     "parameters": [
       {
@@ -172,12 +175,12 @@ The Parameters object is an array of user filtering parameters. These are the pa
       }
     ]
 
-
 For any array element that is not in use for the specific report, the value should be Null and the reporting platform interpreter should handle the Null value accordingly. The Prompt contains a value of the prompt that is to be displayed to the user. The Value can prepopulate the filtering field with a value that is specified at design time. The type indicates the type of field to be displayed for the filtering. The example JSON code above contains four types, Calendar, Text, Checkbox, and List. Each platform’s generic reporting object interpreter implements the necessary type according to the capabilities of that platform and other types can be added as necessary. For example, a Calendar type might be a textbox control with a Calendar picker control next to it. The Text type would be a simple textbox that may or may not include a default value. A Checkbox type could be a single checkbox control to represent a Boolean or could be an array of checkbox controls. The List type could be represented as a listbox control or a combobox control, whichever is appropriate for the platform interpreting the report object. 
 Next, the ContentVar array element is the unique value the filtering content should replace in the reporting Content object which will be described later. Lastly, the Expression element is the query necessary to populate the filtering options. If the parameter type is a list, then the Expression would be the query necessary to fill the list. If the parameter type is a checkbox, then the Expression could be the query to populate the values of a checkbox array.
 
 ### c. Content
 The Content object contains an array of report content types and queries. The array contains three elements, Type, Code, and Formatting. 
+
 
     "content": [
       {
@@ -201,15 +204,14 @@ There may be some scenarios where a particular JSON object is missing from the O
 
 ### e. Parameter Validation
 Valid parameter types need to be established. For the parameters object, the current list of valid types are,
-•	Text
-•	Calendar
-•	Checkbox
-•	List
+* Text
+* Calendar
+* Checkbox
+* List
 For the content object, the current list of valid types are,
-•	Default
-•	Banded
+* Default
+* Banded
 Other types can be defined during this review process as seen fit.
-
 
 
 ## 4. Benefits of Solution:
@@ -222,7 +224,9 @@ OROM produces reports that are self-contained and transferable between platforms
 
 ## 5. Alternatives:
 _DO NOTHING_
+
 Reporting can continue down the current path, which means all reports continue to be designed for the specific needs and capabilities of the application and report content. Leading to each developer creating their own style and reducing consistency throughout the organization.
+
 _TBD._
 
 
