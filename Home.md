@@ -125,6 +125,7 @@ The model contains four text properties for the title, description, creator, and
 * Parameters
 * Content
 * Footer
+
 Within each primary object there can be multiple properties. 
 
 
